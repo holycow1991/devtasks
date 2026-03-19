@@ -1,3 +1,5 @@
+"use client";
+
 import React, { useEffect } from "react";
 import { useAuth } from "../hooks/use-auth.hook";
 import { useRouter } from "next/navigation";

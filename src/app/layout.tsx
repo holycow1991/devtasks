@@ -2,7 +2,7 @@ import type { Metadata } from "next";
 import { JetBrains_Mono, Source_Sans_3 } from "next/font/google";
 import "./globals.css";
 import { QueryProvider } from "./providers/query.provider";
-import { initMocks } from "@/mocks";
+import { MswProvider } from "./providers/msw.provider";
 
 const sourceSans = Source_Sans_3({
   variable: "--font-source-sans",
@@ -24,16 +24,14 @@ export default function RootLayout({
 }: Readonly<{
   children: React.ReactNode;
 }>) {
-  if (process.env.NODE_ENV === "development") {
-    initMocks();
-  }
-
   return (
     <html lang="en">
       <body
         className={`${sourceSans.variable} ${jetbrainsMono.variable} antialiased`}
       >
-        <QueryProvider>{children}</QueryProvider>
+        <MswProvider>
+          <QueryProvider>{children}</QueryProvider>
+        </MswProvider>
       </body>
     </html>
   );

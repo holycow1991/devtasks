@@ -10,7 +10,9 @@ export const authHandlers = [
       password: string;
     };
 
-    if (email === "dev@test.com" && password === "password") {
+    console.log("Login attempt:", { email, password });
+
+    if (email === "asd" && password === "asd") {
       return HttpResponse.json({
         token: "fake-jwt-token",
         user: {
